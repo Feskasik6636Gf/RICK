@@ -31,9 +31,9 @@ const COL=n=>n>=800?'#5ef0a0':n>=500?'#9fd8ff':n>=300?'#ffd24a':'#ff5a5a';
 const ROT=['push','push','pull','push','panR','push','push','pull','push','track','push','punch','push','pull','push','panL','push','push','hold','push'];
 let rotI=0;
 const nextMove=()=>ROT[(rotI++)%ROT.length];
-const ZOOM={w:[1,1.1],m:[1.3,1.46],c:[1.85,2.1],x:[2.25,2.5],o:[1.25,1.38],l:[1.9,2.2]};
+const ZOOM={cs:[1.5,1.66],w:[1,1.1],m:[1.3,1.46],c:[1.85,2.1],x:[2.25,2.5],o:[1.25,1.38],l:[1.9,2.2]};
 function camera(plane,mv,follow,focus){
- const [a,b]=ZOOM[plane]||ZOOM.m,c={bgBlur:plane==='c'||plane==='x'?3:plane==='o'?2:0};
+ const [a,b]=ZOOM[plane]||ZOOM.m,c={bgBlur:plane==='c'||plane==='x'||plane==='cs'?3:plane==='o'?2:0};
  if(plane==='w'&&(mv==='panL'||mv==='panR'||mv==='track')){c.move=mv;c.zoom=[1.14,1.14];}
  else if(mv==='pull'){c.move='pull';c.zoom=[b+.1,a];}
  else if(mv==='hold'){c.move='hold';c.zoom=[a,a+.01];}
@@ -84,13 +84,13 @@ function build(bits){
   shot.actors=specs.map(s=>actor(s,sc,dur,o.go,i));
   const focus=o.f||specs[0]?.split(':')[0];
   const mv=o.cam||nextMove();
-  shot.camera=camera(plane,mv,focus,o.focus);
+  shot.camera=camera((o.say||o.th)&&(plane==='c'||plane==='x')?'cs':plane,mv,focus,o.focus);
   if(o.crowd){const cr=CR[scn]||{x:[-4,4],z:[7,10]};shot.crowd={x:cr.x,z:cr.z,n:o.crowd,blurFar:8,back:!!o.back};}
   if(o.over||plane==='o'){shot.fgHeads=[[-3.2,2.5],[3,2.8,true]];shot.fgBlur=12;}
   const tx=[];
   if(o.num)for(const [id,v] of Object.entries(o.num))tx.push([.05,99,'neon',String(v),{actor:id,color:o.col||COL(+String(v).replace(/\D/g,'')||500)}]);
-  if(o.say){tx.push([.15,99,'bubble',o.say[1],{actor:o.say[0]}]);const a=shot.actors.find(x=>x.id===o.say[0]);if(a)a.talk=[[.2,+Math.max(.8,dur-.2).toFixed(2)]];}
-  if(o.th)tx.push([.15,99,'thought',o.th[1],{actor:o.th[0]}]);
+  if(o.say){tx.push([.1,+dur.toFixed(2),'bubble',o.say[1],{actor:o.say[0]}]);const a=shot.actors.find(x=>x.id===o.say[0]);if(a)a.talk=[[.2,+Math.max(.8,dur-.2).toFixed(2)]];}
+  if(o.th)tx.push([.1,+dur.toFixed(2),'thought',o.th[1],{actor:o.th[0]}]);
   if(o.tag)tx.push([.3,99,'tag',o.tag[1],{actor:o.tag[0],dx:130,dy:-230}]);
   if(o.title)tx.push([.15,Math.min(dur-.1,3),'title',o.title,{y:210,color:'#ffd24a'}]);
   if(tx.length)shot.texts=tx;
