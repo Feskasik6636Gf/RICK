@@ -6,3 +6,5 @@ public/audio/mix.wav
 node_modules/
 projects/*/build/
 __pycache__/
+projects/*/voice.wav
+projects/*/voice_orig.mp3
