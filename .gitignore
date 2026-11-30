@@ -8,3 +8,4 @@ projects/*/build/
 __pycache__/
 projects/*/voice.wav
 projects/*/voice_orig.mp3
+renders/*.mp4
