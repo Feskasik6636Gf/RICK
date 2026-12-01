@@ -1,5 +1,7 @@
 # Источники
-- Озвучка: файл пользователя (ElevenLabs), public/audio/voice.mp3.
-- Шрифт субтитров: Titan One (Google Fonts, OFL). В нём нет кириллицы, поэтому для русских букв подставляется Nunito Black (OFL, округлый, ближайший по виду к Titan One), цифры и латиница — Titan One.
-- Музыка, ветер, эффекты: синтезированы кодом в scripts/mix.py (Mixkit/Freesound с этой машины недоступны), внешних сэмплов нет.
+- Озвучка Dyatlov: файл пользователя (ElevenLabs), public/audio/voice.mp3.
+- Озвучка Tide («Our town sits inside a stomach…»): файл пользователя, public/audio/tide_voice.mp3 (английская, 69 с). Тайминги слов — faster-whisper, src/tide/words.ts.
+- Шрифт субтитров: Titan One (Google Fonts, OFL), public/fonts/TitanOne.ttf. В Dyatlov (русский текст) для кириллицы подставляется Nunito Black; в Tide текст английский — только Titan One.
+- Звуковые эффекты Tide: пак roblox-story-kit (public/sfx/*.wav: whoosh, boom, thud, rope, hammer, clink, cheer, crowd, gasp, sparkle, ding, rise, splat, wind, stomp, glitch, zombie, footsteps, place, pop, door, crickets) + синтез кодом в scripts/mix_tide.py (сердцебиение, бульканье, кашель, рвотные спазмы, шипение, колокола, риферы, дрон и музыка).
+- Музыка, ветер, эффекты Dyatlov: синтезированы кодом в scripts/mix.py.
 - Картинка: three.js + Remotion, всё кодом (мир, люди-человечки, камера).
